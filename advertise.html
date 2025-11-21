@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advertise Your Bus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-bg">
+
+<div class="login-box">
+    <h2>Advertise Your Bus</h2>
+    <p>Fill out the form below to list your bus on Ride On.</p>
+
+    <input type="text" id="ownerName" placeholder="Company / Owner Name">
+    <input type="text" id="busName" placeholder="Bus Name">
+    <input type="text" id="route" placeholder="Route (e.g., Accra → Kumasi)">
+    <input type="text" id="price" placeholder="Price (GHC)">
+    <input type="tel" id="contact" placeholder="Contact Number">
+
+    <button onclick="submitBus()">Submit Bus</button>
+    <p id="owner-msg"></p>
+
+    <!-- Back button -->
+    <button onclick="goBack()" class="btn ghost" style="margin-top:10px;">Back</button>
+</div>
+
+<script>
+function submitBus() {
+    const ownerName = document.getElementById("ownerName").value;
+    const busName = document.getElementById("busName").value;
+    const route = document.getElementById("route").value;
+    const price = document.getElementById("price").value;
+    const contact = document.getElementById("contact").value;
+
+    if(!ownerName || !busName || !route || !price || !contact) {
+        document.getElementById("owner-msg").innerText = "Please fill all fields";
+        return;
+    }
+
+    let buses = JSON.parse(localStorage.getItem("buses")) || [];
+    const busId = 'BUS-' + Date.now();
+    buses.push({ 
+        id: busId,
+        name: busName, 
+        route: route, 
+        price: price + " GHC", 
+        owner: ownerName, 
+        contact 
+    });
+    localStorage.setItem("buses", JSON.stringify(buses));
+
+    document.getElementById("owner-msg").innerText = "Bus successfully listed!";
+    setTimeout(() => { window.location.href = "home.html"; }, 1500);
+}
+
+function goBack() {
+    window.history.back(); // Goes back to the previous page
+    // Or you can redirect specifically:
+    // window.location.href = 'splash.html';
+}
+</script>
+</body>
+</html>
+
+

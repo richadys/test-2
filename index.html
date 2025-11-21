@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome — Ride On</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="splash-screen">
+
+    <div class="logo-box">
+        <img src="./logo.png" alt="Website Logo" class="logo-img">
+        <h1>Welcome to Ride On</h1>
+
+        <!-- Loading dots animation -->
+        <div class="loading-dots">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- Options for Bus Owners and Users -->
+    <div class="owner-options">
+        <h2>Are you a Bus Owner or Transport Company?</h2>
+        <div class="owner-buttons">
+            <a href="advertise.html" class="btn-advertise">Advertise Your Bus</a>
+            <a href="login.html" class="btn-find">Find a Bus</a>
+        </div>
+    </div>
+
+    <script>
+        // Splash screen logic: redirect after 10 seconds
+        const loggedUser = JSON.parse(localStorage.getItem("loggedInUser") || 'null');
+
+        setTimeout(() => {
+            if (loggedUser && loggedUser.name) {
+                window.location.href = "home.html"; // Go to home if logged in
+            } else {
+                window.location.href = "login.html"; // Go to login otherwise
+            }
+        }, 10000); // 10-second splash delay
+    </script>
+</body>
+</html>
+
+

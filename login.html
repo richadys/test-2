@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome — Ride On</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-bg">
+
+<main class="center-card">
+  <h1>Welcome to Ride On</h1>
+  <p class="muted">Find verified buses and request bookings quickly.</p>
+
+  <!-- Create Account Section -->
+  <section class="card small">
+    <h2>Create Account</h2>
+    <label>Your name</label>
+    <input id="createName" placeholder="e.g. Kofi Mensah" />
+
+    <label>Pick a password</label>
+    <input id="createPassword" type="password" placeholder="Choose a password" />
+
+    <button id="createBtn">Create Account & Get ID</button>
+    <p class="small muted">After creating an account you'll get a unique ID saved to this device.</p>
+
+    <div id="createMsg" class="muted small"></div>
+  </section>
+
+  <!-- Login Section -->
+  <section class="card small">
+    <h2>Login</h2>
+    <label>Name</label>
+    <input id="loginName" placeholder="Enter your name" />
+
+    <label>Password</label>
+    <input id="loginPassword" type="password" placeholder="Enter your password" />
+
+    <button id="loginBtn">Login</button>
+    <p class="muted small">Passwords are stored locally so you can open the site and go straight to the home page.</p>
+    <div id="loginMsg" class="muted small"></div>
+  </section>
+
+  <div class="footer-note">
+    <button id="clearBtn" class="linkish">Reset local account (clear storage)</button>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

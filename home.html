@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Available Buses — Ride On</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Access protection: redirect to login if not logged in -->
+<script>
+  if (!localStorage.getItem('userName') || !localStorage.getItem('userPassword')) {
+    window.location.href = 'login.html';
+  }
+</script>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Ride On</h1>
+    <span class="sub">Verified buses near you</span>
+  </div>
+
+  <div class="nav-actions">
+    <span id="welcomeUser" class="muted"></span>
+    <button class="btn small" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="controls">
+    <input id="searchInput" placeholder="Search by name, route, owner..." onkeyup="renderBuses()"/>
+    <select id="filterRoute" onchange="renderBuses()"><option value="">All routes</option></select>
+  </section>
+
+  <section id="bus-list" class="bus-list">
+    <!-- JS will load bus cards here -->
+  </section>
+</main>
+
+<!-- booking modal for confirmation -->
+<div id="modal" class="modal-hidden">
+  <div class="modal-panel">
+    <h3 id="modalTitle">Request Bus</h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions">
+      <a id="modalCall" class="btn" href="#" target="_blank" rel="noopener">Call Owner</a>
+      <a id="modalSms" class="btn" href="#" target="_blank" rel="noopener">Send SMS</a>
+      <button class="btn ghost" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
